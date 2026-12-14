@@ -87,10 +87,13 @@ INSERT INTO utilisateur (login, mot_de_passe) VALUES
 INSERT INTO moto (immatriculation, versement_minimum) VALUES
 ('1234 TAA', 60000),
 ('5678 TBB', 50000),
+('7865 TBA', 20000),
 ('9012 TCC', 70000);
 
+
+
 INSERT INTO livreur (nom) VALUES
-('Rakoto'), ('Rabe'), ('Randria');
+('Rakoto'), ('Rabe'), ('Randria'),('Razafy');
 
 INSERT INTO depot (nom) VALUES
 ('Depot Antaninarenina'), ('Depot Ankorondrano');
