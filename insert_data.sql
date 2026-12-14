@@ -33,3 +33,45 @@ INSERT INTO panne (id_moto, date_debut, date_fin) VALUES
 (3, '2026-08-03', '2026-10-05'),
 (1, '2026-11-10', '2026-12-11'),
 (2, '2026-12-20', '2026-12-20');
+
+
+-- Liste par jour des motos et du livreur correspondant
+SELECT a.date_jour, m.immatriculation, l.nom AS livreur
+FROM affectation a
+JOIN moto m ON m.id = a.id_moto
+JOIN livreur l ON l.id = a.id_livreur
+GROUP BY a.id, a.date_jour, m.immatriculation, l.nom
+ORDER BY a.date_jour;
+
+-- Colonne « kilomètres effectués » 
+
+SELECT a.date_jour, m.immatriculation, l.nom AS livreur,
+       SUM(d.km) AS km_effectues
+FROM affectation a
+JOIN moto m ON m.id = a.id_moto
+JOIN livreur l ON l.id = a.id_livreur
+JOIN tournee t ON t.id_affectation = a.id
+JOIN distance d ON d.id_depot = t.id_depot AND d.id_zone = t.id_zone
+GROUP BY a.id, a.date_jour, m.immatriculation, l.nom
+ORDER BY a.date_jour;
+
+-- Colonne « montant recette »
+SELECT a.date_jour, m.immatriculation, l.nom AS livreur,
+       SUM(t.recette) AS recette
+FROM affectation a
+JOIN moto m ON m.id = a.id_moto
+JOIN livreur l ON l.id = a.id_livreur
+JOIN tournee t ON t.id_affectation = a.id
+GROUP BY a.id, a.date_jour, m.immatriculation, l.nom
+ORDER BY a.date_jour;
+
+--montant carburant 
+SELECT a.date_jour, m.immatriculation, l.nom AS livreur,
+       SUM(t.carburant) AS carburant
+FROM affectation a
+JOIN moto m ON m.id = a.id_moto
+JOIN livreur l ON l.id = a.id_livreur
+JOIN tournee t ON t.id_affectation = a.id
+GROUP BY a.id, a.date_jour, m.immatriculation, l.nom
+ORDER BY a.date_jour;
+
