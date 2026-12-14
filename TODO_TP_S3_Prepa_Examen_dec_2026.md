@@ -45,12 +45,12 @@
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [x] | Dépôt Git créé et partagé avec l'enseignant |ETU004661 | DONE | |
-| [x ] | Projet Flight MVC installé (`composer install`) et page d'accueil affichée | ETU005054| À faire | |
-| [ X] | Structure MVC en place (`controllers`, `models`, `views`, `config`) |ETU005054 | DONE | |
-| [X ] | Connexion à la base configurée et testée | ETU004661| DONE | |
-| [ x] | Répartition des tâches entre les deux membres du binôme | ETU004661|  DONE | |
-| [ ] | Lecture complète du sujet et liste des questions au besoin | | À faire | |
+| [✔] | Dépôt Git créé et partagé avec l'enseignant |ETU004661 | DONE | |
+| [✔ ] | Projet Flight MVC installé (`composer install`) et page d'accueil affichée | ETU005054| À faire | |
+| [ ✔] | Structure MVC en place (`controllers`, `models`, `views`, `config`) |ETU005054 | DONE | |
+| [✔] | Connexion à la base configurée et testée | ETU004661| DONE | |
+| [✔] | Répartition des tâches entre les deux membres du binôme | ETU004661|  DONE | |
+| [✔] | Lecture complète du sujet et liste des questions au besoin |ETU005054- ETU004661| DONE |à poser aux profs |
 
 ## 1. Conception de la base de données
 
