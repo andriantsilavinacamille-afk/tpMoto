@@ -49,7 +49,7 @@
 | [x ] | Projet Flight MVC installé (`composer install`) et page d'accueil affichée | ETU005054| À faire | |
 | [ X] | Structure MVC en place (`controllers`, `models`, `views`, `config`) |ETU005054 | DONE | |
 | [X ] | Connexion à la base configurée et testée | ETU004661| DONE | |
-| [ ] | Répartition des tâches entre les deux membres du binôme | | À faire | |
+| [ x] | Répartition des tâches entre les deux membres du binôme | ETU004661|  DONE | |
 | [ ] | Lecture complète du sujet et liste des questions au besoin | | À faire | |
 
 ## 1. Conception de la base de données
