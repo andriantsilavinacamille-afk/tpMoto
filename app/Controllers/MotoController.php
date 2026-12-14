@@ -6,11 +6,16 @@ use Flight;
 
 class MotoController
 {
-    public function index(): void
-    {
+    public function index(): void {
         $q = trim((String) Flight::request()->query->q);
         $model = new MotoModel(Flight::db());
-        $moto = model->findAll()
+        $moto = $q === '' ? $model->findAll() : $model->findByImmatriculation($q);
         Flight::render('liste', ['motos' => $moto]);
     }
+
+    //fonction pour afficher le formulaire
+    public function formulaire(): void {
+        Flight::render('formulaire');   
+    }
+
 }
