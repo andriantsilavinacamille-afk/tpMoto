@@ -16,6 +16,7 @@ class MotoController
     //fonction pour afficher le formulaire
     public function formulaire(): void {
         Flight::render('formulaire');   
+        
     }
 
 }

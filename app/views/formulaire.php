@@ -8,7 +8,7 @@
 <body>
     <h1>Formulaire</h1>
 
-    <form action="submit.php" method="POST">
+    <form action="/submit" method="POST">
         <label for="dateDebut">Date et heure de début :</label>
         <input type="datetime-local" id="dateDebut" name="dateDebut" required><br><br>
 
