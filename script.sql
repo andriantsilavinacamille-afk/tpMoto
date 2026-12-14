@@ -90,8 +90,6 @@ INSERT INTO moto (immatriculation, versement_minimum) VALUES
 ('7865 TBA', 20000),
 ('9012 TCC', 70000);
 
-
-
 INSERT INTO livreur (nom) VALUES
 ('Rakoto'), ('Rabe'), ('Randria'),('Razafy');
 
