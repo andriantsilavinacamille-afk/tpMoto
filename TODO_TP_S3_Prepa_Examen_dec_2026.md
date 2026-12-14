@@ -96,7 +96,7 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 | [✔] | 1.a Colonne « kilomètres effectués » |ETU005054|DONE ||
 | [✔] | 1.b Colonne « montant recette » |ETU005054|DONE || |
 | [✔] | 1.c Colonne « montant carburant » |ETU005054|DONE ||
-| [ ] | 2. Total du montant bénéfice par moto, avec bénéfice = recette − carburant | | À faire | |
+| [✔] | 2. Total du montant bénéfice par moto, avec bénéfice = recette − carburant |ETU004661|DONE| |
 | [ ] | 3. Total du montant bénéfice par jour | | À faire | |
 | [ ] | 4. Tournées les plus rentables par jour | | À faire | |
 
