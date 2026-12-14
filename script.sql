@@ -99,7 +99,7 @@ INSERT INTO depot (nom) VALUES
 ('Depot Antaninarenina'), ('Depot Ankorondrano');
 
 INSERT INTO zone_livraison (nom) VALUES
-('Analakely'), ('Ivandry'), ('Ambohimanarina');
+('Analakely'), ('Ivandry'), ('Ambohimanarina'),('Andoharanofotsy');
 
 -- km d'une tournee (aller + retour)
 INSERT INTO distance (id_depot, id_zone, km) VALUES
