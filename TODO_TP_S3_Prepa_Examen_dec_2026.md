@@ -98,7 +98,7 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 | [✔] | 1.c Colonne « montant carburant » |ETU005054|DONE ||
 | [✔] | 2. Total du montant bénéfice par moto, avec bénéfice = recette − carburant |ETU004661|DONE| |
 | [✔] | 3. Total du montant bénéfice par jour |ETU004661|DONE| |
-| [ ] | 4. Tournées les plus rentables par jour | | À faire | |
+| [✔ ] | 4. Tournées les plus rentables par jour |ETU004661|DONE| |
 
 Livrable : fichier `requetes.sql` contenant les requêtes numérotées comme dans le sujet.
 
