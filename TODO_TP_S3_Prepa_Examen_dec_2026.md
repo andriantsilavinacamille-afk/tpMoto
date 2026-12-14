@@ -76,7 +76,7 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 | [✔] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances |ETU00466|DONE| |
 | [✔] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour |ETU005054|DONE| |
 | [✔] | Cas particuliers présents : un livreur sur deux motos à deux jours différents |ETU005054| DONE | |
-| [✔] | Pannes insérées, dont une qui chevauche deux mois |ETU005054| DONE| |
+| [✔] | Pannes insérées, dont une qui chevauche deux mois |ETU005054| À faire | |
 
 ## 3. Saisie des tournées
 
@@ -92,10 +92,10 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | 1. Liste par jour des motos et du livreur correspondant | | À faire | |
-| [ ] | 1.a Colonne « kilomètres effectués » | | À faire | |
-| [ ] | 1.b Colonne « montant recette » | | À faire | |
-| [ ] | 1.c Colonne « montant carburant » | | À faire | |
+| [ ✔ ] | 1. Liste par jour des motos et du livreur correspondant |ETU005054|DONE | |
+| [✔] | 1.a Colonne « kilomètres effectués » |ETU005054|DONE ||
+| [✔] | 1.b Colonne « montant recette » |ETU005054|DONE || |
+| [✔] | 1.c Colonne « montant carburant » |ETU005054|DONE ||
 | [ ] | 2. Total du montant bénéfice par moto, avec bénéfice = recette − carburant | | À faire | |
 | [ ] | 3. Total du montant bénéfice par jour | | À faire | |
 | [ ] | 4. Tournées les plus rentables par jour | | À faire | |
