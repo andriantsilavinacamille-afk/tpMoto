@@ -13,10 +13,4 @@ class MotoController
         Flight::render('liste', ['motos' => $moto]);
     }
 
-    //fonction pour afficher le formulaire
-    public function formulaire(): void {
-        Flight::render('formulaire');   
-        
-    }
-
 }

@@ -8,20 +8,72 @@
 <body>
     <h1>Formulaire</h1>
 
-    <form action="/submit" method="POST">
-        <label for="dateDebut">Date et heure de début :</label>
-        <input type="datetime-local" id="dateDebut" name="dateDebut" required><br><br>
+    <form action="/tournee" method="POST">
 
-        <label for="dateFin">Date et heure de fin :</label>
-        <input type="datetime-local" id="dateFin" name="dateFin" required><br><br>
+        <p>
+            <label for="id_affectation">Journée / moto / livreur :</label><br>
+            <select id="id_affectation" name="id_affectation" required>
+            <option value="">-- Choisir --</option>
+            <?php foreach (($affectations ?? []) as $a): ?>
+                <option value="<?= $a['id'] ?>"
+                <?= ($old['id_affectation'] ?? '') == $a['id'] ? 'selected' : '' ?>>
+                <?= htmlspecialchars($a['date_jour'] . ' — ' . $a['immatriculation'] . ' — ' . $a['livreur']) ?>
+                </option>
+            <?php endforeach; ?>
+            </select>
+        </p>
 
-        <label for="recette">Montant de la recette :</label>
-        <input type="number" id="recette" name="recette" required><br><br>
+        <p>
+            <label for="id_depot">Dépôt de départ :</label><br>
+            <select id="id_depot" name="id_depot" required>
+            <option value="">-- Choisir --</option>
+            <?php foreach (($depots ?? []) as $d): ?>
+                <option value="<?= $d['id'] ?>"
+                <?= ($old['id_depot'] ?? '') == $d['id'] ? 'selected' : '' ?>>
+                <?= htmlspecialchars($d['nom']) ?>
+                </option>
+            <?php endforeach; ?>
+            </select>
+        </p>
 
-        <label for="carburant">Montant du carburant :</label>
-        <input type="number" id="carburant" name="carburant" required><br><br>
+        <p>
+            <label for="id_zone">Zone de livraison :</label><br>
+            <select id="id_zone" name="id_zone" required>
+            <option value="">-- Choisir --</option>
+            <?php foreach (($zones ?? []) as $z): ?>
+                <option value="<?= $z['id'] ?>"
+                <?= ($old['id_zone'] ?? '') == $z['id'] ? 'selected' : '' ?>>
+                <?= htmlspecialchars($z['nom']) ?>
+                </option>
+            <?php endforeach; ?>
+            </select>
+        </p>
 
-        <input type="submit" value="Enregistrer">
+        <p>
+            <label for="dateDebut">Date et heure de début :</label><br>
+            <input type="datetime-local" id="dateDebut" name="dateDebut"
+                value="<?= htmlspecialchars($old['dateDebut'] ?? '') ?>" required>
+        </p>
+
+        <p>
+            <label for="dateFin">Date et heure de fin :</label><br>
+            <input type="datetime-local" id="dateFin" name="dateFin"
+                value="<?= htmlspecialchars($old['dateFin'] ?? '') ?>" required>
+        </p>
+
+        <p>
+            <label for="recette">Montant de la recette (Ar) :</label><br>
+            <input type="number" id="recette" name="recette" step="0.01" min="0"
+                value="<?= htmlspecialchars($old['recette'] ?? '') ?>" required>
+        </p>
+
+        <p>
+            <label for="carburant">Montant du carburant (Ar) :</label><br>
+            <input type="number" id="carburant" name="carburant" step="0.01" min="0"
+                value="<?= htmlspecialchars($old['carburant'] ?? '') ?>" required>
+        </p>
+
+        <button type="submit">Enregistrer</button>
     </form>
     
 </body>
