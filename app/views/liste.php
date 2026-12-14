@@ -1,0 +1,18 @@
+<?php ob_start(); ?>
+
+<h1>Liste des motos</h1>
+<table>
+<thead>
+<tr><th>#</th><th>Immatriculation</th><th>Versement minimum</th></tr>
+<?php foreach ($motos as $m): ?>
+</thead>
+<tbody id="resultats">
+<tr>
+  <td><?= $m['id'] ?></td>
+  <td><?= htmlspecialchars($m['immatriculation']) ?></td>
+  <td><?= number_format((float) $m['versement_minimum'], 0, ',', ' ') ?> Ar</td>
+</tr>
+<?php endforeach; ?>
+</tbody>
+</table>
+<?php $content = ob_get_clean(); include __DIR__ . '/layout.php'; ?>
