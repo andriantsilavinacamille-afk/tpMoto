@@ -1,6 +1,12 @@
 <?php ob_start(); ?>
 
 <h1>Liste des motos</h1>
+<form action="/" method="get">
+    <label for="date">Motos disponibles le :</label>
+    <input type="date" id="date" name="date" value="<?= htmlspecialchars($date ?? '') ?>">
+    <button type="submit">Filtrer</button>
+    <a href="/">Réinitialiser</a>
+</form>
 <table>
 <thead>
 <tr><th>#</th><th>Immatriculation</th><th>Versement minimum</th></tr>

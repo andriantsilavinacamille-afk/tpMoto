@@ -8,9 +8,14 @@ class MotoController
 {
     public function index(): void {
         $q = trim((String) Flight::request()->query->q);
+        $date = trim((String) Flight::request()->query->date);
         $model = new MotoModel(Flight::db());
-        $moto = $q === '' ? $model->findAll() : $model->findByImmatriculation($q);
-        Flight::render('liste', ['motos' => $moto]);
+        if ($date !== '') {
+            $moto = $model->findDisponibles($date);
+        } else {
+            $moto = $q === '' ? $model->findAll() : $model->findByImmatriculation($q);
+        }
+        Flight::render('liste', ['motos' => $moto, 'date' => $date]);
     }
 
 }

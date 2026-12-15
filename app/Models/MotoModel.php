@@ -27,4 +27,12 @@ class MotoModel
         $st->execute([$condition]);
         return $st->fetchAll();
     }
+
+    public function findDisponibles($date):array
+    {
+        $st = $this->db->prepare('SELECT * FROM moto m WHERE NOT EXISTS (SELECT 1 FROM panne p WHERE p.id_moto = m.id AND ? BETWEEN p.date_debut AND p.date_fin) ORDER BY m.immatriculation');
+        $st->execute([$date]);
+        return $st->fetchAll();
+    }
+
 }
