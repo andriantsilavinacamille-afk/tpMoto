@@ -1,18 +1,25 @@
 <?php
 namespace App\Controllers;
 
+use App\Models\AffectationModel;
+use App\Models\DepotModel;
+use App\Models\LivreurModel;
 use Flight;
 use App\Models\MotoModel;
+use App\Models\PanneModel;
+use App\Models\TourneeModel;
+use App\Models\ZoneModel;
+
 class PageController
 {
     //fonction pour afficher le formulaire
     public function formulaire(): void {
         $db = Flight::db();
 
-        $motos   = $db->query("SELECT id, immatriculation, versement_minimum FROM moto ORDER BY immatriculation")->fetchAll();
-        $livreurs = $db->query("SELECT id, nom FROM livreur ORDER BY nom")->fetchAll();
-        $depots  = $db->query("SELECT id, nom FROM depot ORDER BY nom")->fetchAll();
-        $zones   = $db->query("SELECT id, nom FROM zone_livraison ORDER BY nom")->fetchAll();
+        $motos   = new MotoModel($db)->findAll();
+        $livreurs = new LivreurModel($db)->findAll();
+        $depots  = new DepotModel($db)->findAll();
+        $zones   = new ZoneModel($db)->findAll();
 
         Flight::render('formulaire', [
             'motos'    => $motos,
@@ -44,13 +51,10 @@ class PageController
         }
         if($erreur === null){
             try {
-                $st = $db->prepare("INSERT INTO affectation (date_jour,id_moto,id_livreur) VALUES (?,?,?)");
-                $st->execute([$dateJour,$idMoto,$idLivreur]);
-                $idAffectation = $db->lastInsertId();
-                $st = $db->prepare("INSERT INTO tournee
-                    (id_affectation, id_depot, id_zone, date_heure_debut, date_heure_fin, recette, carburant)
-                 VALUES (?, ?, ?, ?, ?, ?, ?)");
-                $st->execute([$idAffectation,$idDepot,$idZone,$debut,$fin,$recette,$carburant]);
+                $affectation = new AffectationModel($db);
+                $idAffec = $affectation->insererAffectation($dateJour,$idMoto,$idLivreur);
+                $tournee = new TourneeModel($db);
+                $tournee->insererTournee($idAffec,$idDepot,$idZone,$debut,$fin,$recette,$carburant);
                 Flight::redirect('/formulaire');
             } catch (\Throwable $th) {
                 //throw $th;
@@ -82,26 +86,17 @@ class PageController
             $erreur = "La date de fin doit être après la date de début.";
         }
         if($erreur === null){
-            try {
-                $st = $db->prepare("INSERT INTO panne (id_moto,date_debut,date_fin) values (?,?,?)");
-                $st->execute([$id,$debut,$fin]);
-                Flight::redirect('/infoMoto?message=' . urlencode('inserer avec succes') . '&id=' . $id);
-            } catch (\Throwable $th) {
-                
-            }
+            $panne = new PanneModel($db);
+            $panne->insererPanne($id,$debut,$fin);
+            Flight::redirect('/infoMoto?message=' . urlencode('inserer avec succes') . '&id=' . $id);
         }
     }
 
     public function showPanne(): void
     {
         $db = Flight::db();
-        try {
-            $requette = "SELECT m.immatriculation,DATE_FORMAT(p.date_debut, '%Y-%m') AS mois,ROUND(SUM(DATEDIFF(p.date_fin, p.date_debut) + 1) / 25 * 100, 2) AS taux_panne_pct FROM panne p JOIN moto m ON m.id = p.id_moto GROUP BY m.id, m.immatriculation, mois";
-            $panne = $db->query($requette);
-            Flight::render('listePanne',['lesPanne'=>$panne]);
-            return;
-        } catch (\Throwable $th) {
-            //throw $th;
-        }
+        $objPanne = new PanneModel($db);
+        $panne = $objPanne->get();
+        Flight::render('listePanne',['lesPanne'=>$panne]);
     }
 }
