@@ -11,9 +11,16 @@ Flight::route('GET /logout',  [AuthController::class, 'logout']);
 
 // Protégées (connexion requise)
 Flight::group('', function () {
+    // affichage des liste de motos
     Flight::route('GET /', [MotoController::class, 'index']);
+
+    // redirection vers la formulaire de saisie de tournee
     Flight::route('GET /formulaire', [PageController::class, 'formulaire']);
+
+    // redirection vers la fonction qui insere la tournee dans la base de donne
     Flight::route('POST /formulaire', [PageController::class, 'insertTournee']);
+
+    //
     Flight::route('GET /infoMoto',[PageController::class,'showInfo']);
     Flight::route('POST /infoMoto',[PageController::class,'insertPanne']);
     Flight::route('GET /panne',[PageController::class,'showPanne']);
