@@ -2,7 +2,7 @@
 namespace App\Controllers;
 
 use Flight;
-
+use App\Models\MotoModel;
 class PageController
 {
     //fonction pour afficher le formulaire
@@ -54,6 +54,40 @@ class PageController
                 Flight::redirect('/formulaire');
             } catch (\Throwable $th) {
                 //throw $th;
+            }
+        }
+    }
+
+    public function showInfo(): void
+    {
+        $id = Flight::request()->query->id;
+        $message = Flight::request()->query->message ?? null;
+        $model = new MotoModel(Flight::db());
+        $moto = $model->findById($id);
+        Flight::render('info',['motos' => $moto,'message' => $message]);
+    }
+
+    public function insertPanne(): void 
+    {
+        $db = Flight::db();
+        $data = Flight::request()->data;
+        $id =(int) $data->idMoto ?? 0;
+        $debut = $data->date_debut ?? '';
+        $fin = $data->date_fin ?? '';
+
+        $erreur = null;
+        if (!$id || $debut === '' || $fin === '') {
+            $erreur = "Tous les champs sont obligatoires.";
+        } elseif (strtotime($fin) <= strtotime($debut)) {
+            $erreur = "La date de fin doit être après la date de début.";
+        }
+        if($erreur === null){
+            try {
+                $st = $db->prepare("INSERT INTO panne (id_moto,date_debut,date_fin) values (?,?,?)");
+                $st->execute([$id,$debut,$fin]);
+                Flight::redirect('/infoMoto?message=' . urlencode('inserer avec succes') . '&id=' . $id);
+            } catch (\Throwable $th) {
+                
             }
         }
     }

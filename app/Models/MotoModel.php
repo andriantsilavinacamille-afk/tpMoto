@@ -13,6 +13,14 @@ class MotoModel
         return $this->db->query('SELECT * FROM moto ORDER BY immatriculation')->fetchAll();
     }
     
+    public function findById($id): ?array
+    {
+        $st = $this->db->prepare('SELECT * FROM moto WHERE id = ?');
+        $st->execute([$id]);
+        $moto = $st->fetch();
+        return $moto ?:null;
+    }
+
     public function findByImmatriculation($condition):array
     {
         $st = $this->db->prepare('SELECT * FROM moto WHERE immatriculation = ?');

@@ -11,7 +11,7 @@
   <td><?= $m['id'] ?></td>
   <td><?= htmlspecialchars($m['immatriculation']) ?></td>
   <td><?= number_format((float) $m['versement_minimum'], 0, ',', ' ') ?> Ar</td>
-  <td><a href="">Voir plus</a></td>
+  <td><a href="/infoMoto?id=<?= $m['id'] ?>">Voir plus</a></td>
 </tr>
 <?php endforeach; ?>
 </tbody>

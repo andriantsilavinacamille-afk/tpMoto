@@ -14,4 +14,6 @@ Flight::group('', function () {
     Flight::route('GET /', [MotoController::class, 'index']);
     Flight::route('GET /formulaire', [PageController::class, 'formulaire']);
     Flight::route('POST /formulaire', [PageController::class, 'insertTournee']);
+    Flight::route('GET /infoMoto',[PageController::class,'showInfo']);
+    Flight::route('POST /infoMoto',[PageController::class,'insertPanne']);
 }, [new AuthMiddleware()]);
