@@ -24,6 +24,6 @@ Flight::group('', function () {
     //insertion d'une periode de panne d'une moto
     Flight::route('POST /infoMoto',[PageController::class,'insertPanne']);
 
-    // affichage des pourcentages de panne de chaque moto par mois 
+    // affichage des pourcentages de panne de chaque moto par mois   
     Flight::route('GET /panne',[PageController::class,'showPanne']);
 }, [new AuthMiddleware()]);
