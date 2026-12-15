@@ -4,11 +4,11 @@ namespace App\Controllers;
 use App\Models\AffectationModel;
 use App\Models\DepotModel;
 use App\Models\LivreurModel;
-use Flight;
 use App\Models\MotoModel;
 use App\Models\PanneModel;
 use App\Models\TourneeModel;
 use App\Models\ZoneModel;
+use Flight;
 
 class PageController
 {
@@ -16,10 +16,14 @@ class PageController
     public function formulaire(): void {
         $db = Flight::db();
 
-        $motos   = new MotoModel($db)->findAll();
-        $livreurs = new LivreurModel($db)->findAll();
-        $depots  = new DepotModel($db)->findAll();
-        $zones   = new ZoneModel($db)->findAll();
+        $motosModel   = new MotoModel($db);
+        $motos = $motosModel->findAll();
+        $livreursModel = new LivreurModel($db);
+        $livreurs = $livreursModel->findAll();
+        $depotsModel  = new DepotModel($db);
+        $depots= $depotsModel->findAll();
+        $zonesModel   = new ZoneModel($db);
+        $zones = $zonesModel->findAll();
 
         Flight::render('formulaire', [
             'motos'    => $motos,
