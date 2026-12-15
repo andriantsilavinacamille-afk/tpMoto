@@ -108,9 +108,9 @@ Livrable : fichier `requetes.sql` contenant les requêtes numérotées comme dan
 |---|---|---|---|---|
 | [✔] | Saisie d'une période de panne pour une moto |ETU005054| DONE | |
 | [✔] | 1. Motos disponibles à une date donnée (non en panne à cette date) |ETU005054| DONE | |
-| [ ] | 2. Taux de pannes par mois et par moto, en pourcentage (base : 25 jours de travail par mois) | | À faire | |
-| [ ] | Cas testé : panne à cheval sur deux mois | | À faire | |
-| [ ] | Résultats vérifiés à la main sur un exemple | | À faire | |
+| [✔] | 2. Taux de pannes par mois et par moto, en pourcentage (base : 25 jours de travail par mois) |ETU005054| DONE | |
+| [✔] | Cas testé : panne à cheval sur deux mois |ETU005054| DONE | |
+| [✔] | Résultats vérifiés à la main sur un exemple |ETU005054| DONE | |
 
 ## 6. Salaire des livreurs
 

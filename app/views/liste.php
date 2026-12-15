@@ -1,5 +1,5 @@
 <?php ob_start(); ?>
-
+<a href="/panne">Voir taux de panne</a>
 <h1>Liste des motos</h1>
 <form action="/" method="get">
     <label for="date">Motos disponibles le :</label>

@@ -91,4 +91,17 @@ class PageController
             }
         }
     }
+
+    public function showPanne(): void
+    {
+        $db = Flight::db();
+        try {
+            $requette = "SELECT m.immatriculation,DATE_FORMAT(p.date_debut, '%Y-%m') AS mois,ROUND(SUM(DATEDIFF(p.date_fin, p.date_debut) + 1) / 25 * 100, 2) AS taux_panne_pct FROM panne p JOIN moto m ON m.id = p.id_moto GROUP BY m.id, m.immatriculation, mois";
+            $panne = $db->query($requette);
+            Flight::render('listePanne',['lesPanne'=>$panne]);
+            return;
+        } catch (\Throwable $th) {
+            //throw $th;
+        }
+    }
 }
