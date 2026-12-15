@@ -11,17 +11,28 @@
     <form action="/tournee" method="POST">
 
         <p>
-            <label for="id_affectation">Journée / moto / livreur :</label><br>
-            <select id="id_affectation" name="id_affectation" required>
+            <label for="id_affectation">Moto :</label><br>
+            <select id="id_affectation" name="id_moto" required>
             <option value="">-- Choisir --</option>
-            <?php foreach (($affectations ?? []) as $a): ?>
-                <option value="<?= $a['id'] ?>"
-                <?= ($old['id_affectation'] ?? '') == $a['id'] ? 'selected' : '' ?>>
-                <?= htmlspecialchars($a['date_jour'] . ' — ' . $a['immatriculation'] . ' — ' . $a['livreur']) ?>
+            <?php foreach ($motos as $m): ?>
+                <option value="<?= $m['id'] ?>">
+                <?= $m['immatriculation'] ?>
                 </option>
             <?php endforeach; ?>
             </select>
         </p>
+        <p>
+            <label for="id_affectation">Livreur :</label><br>
+            <select id="id_affectation" name="id_livreur" required>
+            <option value="">-- Choisir --</option>
+            <?php foreach ($livreurs as $l): ?>
+                <option value="<?= $l['id'] ?>">
+                <?= $l['nom'] ?>
+                </option>
+            <?php endforeach; ?>
+            </select>
+        </p>
+
 
         <p>
             <label for="id_depot">Dépôt de départ :</label><br>
