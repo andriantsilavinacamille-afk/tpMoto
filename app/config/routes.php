@@ -19,9 +19,11 @@ Flight::group('', function () {
 
     // redirection vers la fonction qui insere la tournee dans la base de donne
     Flight::route('POST /formulaire', [PageController::class, 'insertTournee']);
-
-    //
     Flight::route('GET /infoMoto',[PageController::class,'showInfo']);
+
+    //insertion d'une periode de panne d'une moto
     Flight::route('POST /infoMoto',[PageController::class,'insertPanne']);
+
+    // affichage des pourcentages de panne de chaque moto par mois 
     Flight::route('GET /panne',[PageController::class,'showPanne']);
 }, [new AuthMiddleware()]);
