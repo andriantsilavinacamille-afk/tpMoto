@@ -13,4 +13,5 @@ Flight::route('GET /logout',  [AuthController::class, 'logout']);
 Flight::group('', function () {
     Flight::route('GET /', [MotoController::class, 'index']);
     Flight::route('GET /formulaire', [PageController::class, 'formulaire']);
+    Flight::route('POST /formulaire', [PageController::class, 'insertTournee']);
 }, [new AuthMiddleware()]);

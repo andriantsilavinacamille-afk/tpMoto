@@ -8,8 +8,13 @@
 <body>
     <h1>Formulaire</h1>
 
-    <form action="/tournee" method="POST">
+    <form action="/formulaire" method="POST">
 
+        <p>
+            <label for="date_jour">Date d'affectation :</label><br>
+            <input type="date" id="date_jour" name="date_jour"
+                value="<?= htmlspecialchars($old['date_jour'] ?? date('Y-m-d')) ?>" required>
+        </p>
         <p>
             <label for="id_affectation">Moto :</label><br>
             <select id="id_affectation" name="id_moto" required>

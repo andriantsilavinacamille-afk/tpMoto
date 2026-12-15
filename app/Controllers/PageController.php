@@ -21,4 +21,40 @@ class PageController
             'zones'    => $zones,
         ]);
     }
+
+    public function insertTournee(): void
+    {
+        $db = Flight::db();
+        $data = Flight::request()->data;
+        $dateJour  = $data->date_jour ?? '';
+        $idMoto    = (int) ($data->id_moto ?? 0);
+        $idLivreur = (int) ($data->id_livreur ?? 0);
+        $idDepot   = (int) ($data->id_depot ?? 0);
+        $idZone    = (int) ($data->id_zone ?? 0);
+        $recette   = (float) ($data->recette ?? 0);
+        $carburant = (float) ($data->carburant ?? 0);
+        $debut     = $data->dateDebut ?? '';
+        $fin     = $data->dateFin ?? '';
+
+        $erreur = null;
+        if (!$idMoto || !$idLivreur || !$idDepot || !$idZone || $dateJour === '' || $debut === '' || $fin === '') {
+            $erreur = "Tous les champs sont obligatoires.";
+        } elseif (strtotime($fin) <= strtotime($debut)) {
+            $erreur = "La date de fin doit être après la date de début.";
+        }
+        if($erreur === null){
+            try {
+                $st = $db->prepare("INSERT INTO affectation (date_jour,id_moto,id_livreur) VALUES (?,?,?)");
+                $st->execute([$dateJour,$idMoto,$idLivreur]);
+                $idAffectation = $db->lastInsertId();
+                $st = $db->prepare("INSERT INTO tournee
+                    (id_affectation, id_depot, id_zone, date_heure_debut, date_heure_fin, recette, carburant)
+                 VALUES (?, ?, ?, ?, ?, ?, ?)");
+                $st->execute([$idAffectation,$idDepot,$idZone,$debut,$fin,$recette,$carburant]);
+                Flight::redirect('/formulaire');
+            } catch (\Throwable $th) {
+                //throw $th;
+            }
+        }
+    }
 }
